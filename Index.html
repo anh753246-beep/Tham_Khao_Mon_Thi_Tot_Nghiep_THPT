@@ -1,0 +1,309 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHOOSE YOUR FUTURE</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f2f6ff;color:#20304d;
+}
+header{
+ background:#173f91;color:white;
+ padding:20px;text-align:center;
+}
+nav{
+ background:white;padding:15px;
+ text-align:center;box-shadow:0 2px 8px #ccc;
+}
+nav button{
+ border:none;background:#e5edff;
+ color:#1747a5;padding:12px 16px;
+ margin:4px;border-radius:8px;cursor:pointer;
+}
+nav button:hover{background:#245bd1;color:white}
+.container{
+ max-width:900px;margin:30px auto;
+ padding:20px;
+}
+.page{
+ display:none;background:white;
+ padding:30px;border-radius:15px;
+ box-shadow:0 4px 15px #dce4f2;
+}
+.page.active{display:block}
+h1,h2{color:#19499d}
+input,select{
+ width:100%;padding:12px;
+ margin:8px 0 15px;
+ border:1px solid #ccd5e5;
+ border-radius:8px;
+}
+.btn{
+ background:#245bd1;color:white;
+ padding:12px 20px;border:none;
+ border-radius:8px;cursor:pointer;
+}
+.subjects{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:12px;margin:20px 0;
+}
+.subject{
+ background:#edf3ff;padding:12px;
+ border-radius:8px;
+}
+.subject input{width:auto;margin:0 8px 0 0}
+.card{
+ background:#edf3ff;padding:20px;
+ margin:12px 0;border-radius:12px;
+}
+footer{
+ text-align:center;padding:25px;
+ color:#68758b;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎓 CHOOSE YOUR FUTURE</h1>
+<p>CHỌN MÔN THI – CHỌN TƯƠNG LAI</p>
+</header>
+
+<nav>
+<button onclick="showPage('home')">Trang chủ</button>
+<button onclick="showPage('login')">Đăng nhập</button>
+<button onclick="showPage('register')">Đăng ký</button>
+<button onclick="showPage('choose')">Chọn môn thi</button>
+<button onclick="showPage('career')">Định hướng</button>
+<button onclick="showPage('info')">Thông tin</button>
+</nav>
+
+<div class="container">
+
+<!-- TRANG CHỦ -->
+<div id="home" class="page active">
+<h2>Chào mừng bạn đến với CHOOSE YOUR FUTURE!</h2>
+<p>Website hỗ trợ học sinh THPT tìm hiểu và lựa chọn môn thi tốt nghiệp phù hợp với năng lực, sở thích và định hướng nghề nghiệp.</p>
+
+<div class="card">
+<h3>📚 Tìm hiểu môn thi</h3>
+<p>Khám phá các môn thi tốt nghiệp THPT.</p>
+</div>
+
+<div class="card">
+<h3>🎯 Lựa chọn môn thi</h3>
+<p>Chọn các môn thi dự kiến phù hợp với bản thân.</p>
+</div>
+
+<div class="card">
+<h3>🧭 Định hướng nghề nghiệp</h3>
+<p>Khám phá sở thích và lĩnh vực nghề nghiệp.</p>
+</div>
+
+<button class="btn" onclick="showPage('choose')">
+Bắt đầu ngay
+</button>
+</div>
+
+<!-- ĐĂNG NHẬP -->
+<div id="login" class="page">
+<h2>🔐 ĐĂNG NHẬP</h2>
+
+<label>Tên đăng nhập</label>
+<input type="text" id="loginUser" placeholder="Nhập tên đăng nhập">
+
+<label>Mật khẩu</label>
+<input type="password" id="loginPass" placeholder="Nhập mật khẩu">
+
+<button class="btn" onclick="login()">Đăng nhập</button>
+
+<p id="loginMessage"></p>
+<p>Chưa có tài khoản?
+<a href="#" onclick="showPage('register')">Đăng ký ngay</a>
+</p>
+</div>
+
+<!-- ĐĂNG KÝ -->
+<div id="register" class="page">
+<h2>📝 ĐĂNG KÝ TÀI KHOẢN</h2>
+
+<label>Họ và tên</label>
+<input id="regName" placeholder="Nhập họ và tên">
+
+<label>Tên đăng nhập</label>
+<input id="regUser" placeholder="Tạo tên đăng nhập">
+
+<label>Mật khẩu</label>
+<input type="password" id="regPass" placeholder="Tạo mật khẩu">
+
+<label>Nhập lại mật khẩu</label>
+<input type="password" id="regConfirm" placeholder="Xác nhận mật khẩu">
+
+<button class="btn" onclick="register()">Đăng ký</button>
+<p id="registerMessage"></p>
+</div>
+
+<!-- CHỌN MÔN THI -->
+<div id="choose" class="page">
+<h2>🎯 LỰA CHỌN MÔN THI TỐT NGHIỆP</h2>
+
+<p><b>Môn thi bắt buộc:</b></p>
+<div class="subjects">
+<label class="subject">Toán</label>
+<label class="subject">Ngữ văn</label>
+</div>
+
+<p><b>Chọn 2 môn tự chọn:</b></p>
+
+<div class="subjects" id="subjectList">
+<label class="subject"><input type="checkbox" value="Ngoại ngữ">Ngoại ngữ</label>
+<label class="subject"><input type="checkbox" value="Lịch sử">Lịch sử</label>
+<label class="subject"><input type="checkbox" value="Địa lí">Địa lí</label>
+<label class="subject"><input type="checkbox" value="Vật lí">Vật lí</label>
+<label class="subject"><input type="checkbox" value="Hóa học">Hóa học</label>
+<label class="subject"><input type="checkbox" value="Sinh học">Sinh học</label>
+<label class="subject"><input type="checkbox" value="Tin học">Tin học</label>
+<label class="subject"><input type="checkbox" value="Công nghệ">Công nghệ</label>
+<label class="subject"><input type="checkbox" value="Giáo dục kinh tế và pháp luật">Giáo dục kinh tế và pháp luật</label>
+</div>
+
+<button class="btn" onclick="saveSubjects()">Xác nhận lựa chọn</button>
+<div id="result"></div>
+
+<p style="font-size:13px;color:#777">
+Lưu ý: Danh sách và quy định cần được đối chiếu với quy chế thi chính thức của năm dự thi.
+</p>
+</div>
+
+<!-- ĐỊNH HƯỚNG -->
+<div id="career" class="page">
+<h2>🧭 ĐỊNH HƯỚNG NGHỀ NGHIỆP</h2>
+
+<label>Bạn yêu thích lĩnh vực nào?</label>
+<select id="interest">
+<option value="">-- Chọn lĩnh vực --</option>
+<option>Khoa học tự nhiên</option>
+<option>Khoa học xã hội</option>
+<option>Kinh tế và kinh doanh</option>
+<option>Công nghệ thông tin</option>
+<option>Ngôn ngữ và văn hóa</option>
+</select>
+
+<label>Môn học bạn yêu thích nhất?</label>
+<select id="favorite">
+<option value="">-- Chọn môn học --</option>
+<option>Toán</option>
+<option>Ngữ văn</option>
+<option>Ngoại ngữ</option>
+<option>Lịch sử</option>
+<option>Địa lí</option>
+<option>Vật lí</option>
+<option>Hóa học</option>
+<option>Sinh học</option>
+<option>Tin học</option>
+</select>
+
+<button class="btn" onclick="suggestCareer()">Xem gợi ý</button>
+<div id="careerResult"></div>
+</div>
+<!-- THÔNG TIN -->
+<div id="info" class="page">
+<h2>📖 THÔNG TIN KỲ THI</h2>
+<div class="card">
+<h3>Mục đích website</h3>
+<p>Hỗ trợ học sinh tìm hiểu các môn thi và có thêm cơ sở để lựa chọn phù hợp với năng lực, sở thích cá nhân.</p>
+</div>
+<div class="card">
+<h3>Hướng dẫn sử dụng</h3>
+<p>1. Đăng ký tài khoản.</p>
+<p>2. Đăng nhập website.</p>
+<p>3. Tìm hiểu các môn thi.</p>
+<p>4. Lựa chọn môn thi phù hợp.</p>
+<p>5. Xem gợi ý định hướng nghề nghiệp.</p>
+</div>
+<div class="card">
+<h3>Lời khuyên</h3>
+<p>Hãy lựa chọn môn thi dựa trên năng lực, sở thích và yêu cầu xét tuyển của ngành học mà bạn quan tâm.</p>
+</div>
+</div>
+</div>
+<footer>
+© 2026 CHOOSE YOUR FUTURE
+<br>Đồng hành cùng học sinh trên hành trình chọn lựa tương lai.
+</footer>
+<script>
+function showPage(id){
+ document.querySelectorAll('.page').forEach(p=>{
+  p.classList.remove('active');
+ });
+ document.getElementById(id).classList.add('active');
+ window.scrollTo(0,0);}
+function getUsers(){
+ return JSON.parse(localStorage.getItem('users')||'{}');}
+function register(){
+ let name=document.getElementById('regName').value.trim();
+ let user=document.getElementById('regUser').value.trim();
+ let pass=document.getElementById('regPass').value;
+ let confirm=document.getElementById('regConfirm').value;
+ let users=getUsers();
+ if(!name||!user||!pass||!confirm){
+  alert('Vui lòng nhập đầy đủ thông tin!');
+  return; }
+ if(pass.length<6){
+  alert('Mật khẩu cần ít nhất 6 ký tự!');
+  return; }
+ if(pass!==confirm){
+  alert('Mật khẩu xác nhận không khớp!');
+  return; }
+ if(users[user]){
+  alert('Tên đăng nhập đã tồn tại!');
+  return; }
+ users[user]={name:name,password:pass};
+ localStorage.setItem('users',JSON.stringify(users));
+ alert('Đăng ký thành công!');
+ showPage('login');}
+function login(){
+ let user=document.getElementById('loginUser').value.trim();
+ let pass=document.getElementById('loginPass').value;
+ let users=getUsers();
+ if(users[user]&&users[user].password===pass){
+  localStorage.setItem('currentUser',user);
+  document.getElementById('loginMessage').innerText=
+   'Đăng nhập thành công! Xin chào '+users[user].name;
+  showPage('choose');
+ }else{
+  document.getElementById('loginMessage').innerText=
+   'Tên đăng nhập hoặc mật khẩu không chính xác!'; }
+}
+function saveSubjects(){
+ let checked=document.querySelectorAll(
+  '#subjectList input:checked');
+ let selected=Array.from(checked).map(x=>x.value);
+ if(selected.length!==2){
+  alert('Vui lòng chọn đúng 2 môn tự chọn!');
+  return; }
+ localStorage.setItem('selectedSubjects',
+  JSON.stringify(selected));
+ document.getElementById('result').innerHTML=
+  '<div class="card"><h3>✅ Kết quả lựa chọn</h3>'+
+  '<p>Toán và Ngữ văn</p><p>'+
+  selected.join(' và ')+'</p></div>';}
+function suggestCareer(){
+ let interest=document.getElementById('interest').value;
+ let favorite=document.getElementById('favorite').value;
+ if(!interest||!favorite){
+  alert('Vui lòng chọn đầy đủ thông tin!');
+  return; }
+ document.getElementById('careerResult').innerHTML=
+  '<div class="card"><h3>🌟 Gợi ý dành cho bạn</h3>'+
+  '<p>Lĩnh vực quan tâm: '+interest+'</p>'+
+  '<p>Môn học yêu thích: '+favorite+'</p>'+
+  '<p>Hãy tiếp tục tìm hiểu các ngành học liên quan và đối chiếu với yêu cầu tuyển sinh của trường bạn quan tâm.</p></div>';}
+</script>
+</body>
+</html>
